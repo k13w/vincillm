@@ -1,0 +1,25 @@
+{
+  "service": "users-service",
+  "description": "Gerencia autenticação e perfis de usuários",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/users",
+      "description": "Cria novo usuário"
+    },
+    {
+      "method": "GET",
+      "path": "/users/{id}",
+      "description": "Busca usuário por ID"
+    },
+    {
+      "method": "PUT",
+      "path": "/users/{id}",
+      "description": "Atualiza dados do usuário"
+    }
+  ],
+  "events_produced": ["user.created", "user.updated", "user.authenticated"],
+  "events_consumed": ["payment.created", "order.completed"],
+  "queues": ["users-queue", "auth-queue"],
+  "database_tables": ["users", "profiles", "sessions"]
+}

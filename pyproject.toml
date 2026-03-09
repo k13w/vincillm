@@ -1,0 +1,15 @@
+[project]
+name = "vincillm"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "langchain>=0.3.28",
+    "langchain-community>=0.3.0",
+    "langchain-openai>=0.2.0",
+    "faiss-cpu>=1.7.4",
+    "psycopg2-binary>=2.9.9",
+    "pgvector>=0.2.0",
+    "python-dotenv>=1.0.0",
+]

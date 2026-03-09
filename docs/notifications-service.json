@@ -1,0 +1,25 @@
+{
+  "service": "notifications-service",
+  "description": "Envia notificações por email, SMS e push",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/notifications/email",
+      "description": "Envia notificação por email"
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/sms",
+      "description": "Envia notificação por SMS"
+    },
+    {
+      "method": "POST",
+      "path": "/notifications/push",
+      "description": "Envia notificação push"
+    }
+  ],
+  "events_produced": ["notification.sent", "notification.failed"],
+  "events_consumed": ["user.created", "payment.created", "invoice.paid", "order.completed"],
+  "queues": ["notifications-queue", "email-queue", "sms-queue"],
+  "database_tables": ["notifications", "notification_logs", "templates"]
+}

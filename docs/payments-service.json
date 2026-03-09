@@ -1,0 +1,15 @@
+{
+  "service": "payments-service",
+  "description": "Processa cash-in e cash-out",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/payments",
+      "description": "Cria pagamento"
+    }
+  ],
+  "events_produced": ["payment.created"],
+  "events_consumed": ["invoice.paid"],
+  "queues": ["payments-queue"],
+  "database_tables": ["payments", "transactions"]
+}
